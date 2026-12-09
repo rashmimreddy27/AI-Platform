@@ -1,0 +1,46 @@
+{
+  "trained_at": "2026-12-07T15:58:45.240581+00:00",
+  "models": {
+    "resume_role_classifier": {
+      "algorithm": "TF-IDF (1,2-gram, sublinear) + LogisticRegression",
+      "samples": 120,
+      "classes": 6,
+      "cv_accuracy": 0.95,
+      "cv_macro_f1": 0.95
+    },
+    "star_nlp_evaluator": {
+      "algorithm": "4x [TF-IDF + Linguistic Features] LogisticRegression & Ridge Regressor",
+      "samples": 54,
+      "component_cv_accuracy": {
+        "situation": 0.9444,
+        "task": 0.9259,
+        "action": 0.9815,
+        "result": 0.9815
+      },
+      "quality_holdout_mae": 4.89,
+      "quality_holdout_r2": 0.9329
+    },
+    "speech_delivery_model": {
+      "algorithm": "StandardScaler + RandomForestClassifier & GradientBoostingRegressor",
+      "samples": 240,
+      "features": [
+        "wpm",
+        "pause_ratio",
+        "mean_pause_s",
+        "pitch_std_hz",
+        "energy_cv",
+        "filler_rate_per_min"
+      ],
+      "holdout_accuracy": 0.9583,
+      "holdout_macro_f1": 0.958,
+      "score_holdout_mae": 4.16,
+      "score_holdout_r2": 0.9405
+    },
+    "latent_skill_recommender": {
+      "algorithm": "TF-IDF + TruncatedSVD Hybrid Content-Skill Ranker",
+      "corpus_documents": 31,
+      "latent_dimensions": 20,
+      "explained_variance_ratio": 0.7104
+    }
+  }
+}
